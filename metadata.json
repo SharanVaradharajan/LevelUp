@@ -1,0 +1,6 @@
+{
+  "name": "LevelUp",
+  "description": "Personal Growth & Goal Tracking Platform — Improve Yourself, One Day at a Time.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
