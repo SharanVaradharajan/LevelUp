@@ -7,7 +7,7 @@ import { initializeDatabase } from './server/db.ts';
 import { apiRouter } from './server/routes.ts';
 import { sendError } from './server/auth.ts';
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const isProduction = process.env.NODE_ENV === 'production';
 
 async function startServer() {
@@ -22,6 +22,9 @@ async function startServer() {
     const allowedOrigins = new Set<string>(['http://localhost:3000', 'http://127.0.0.1:3000']);
     if (process.env.APP_URL) {
       allowedOrigins.add(process.env.APP_URL.replace(/\/$/, ''));
+    }
+    if (process.env.RENDER_EXTERNAL_URL) {
+      allowedOrigins.add(process.env.RENDER_EXTERNAL_URL.replace(/\/$/, ''));
     }
     if (origin && allowedOrigins.has(origin)) {
       res.setHeader('Access-Control-Allow-Origin', origin);
